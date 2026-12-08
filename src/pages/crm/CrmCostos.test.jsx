@@ -357,6 +357,9 @@ describe('OPERATING-CALENDAR-1 — costo fijo por día operativo (dentro del her
 });
 
 describe('CAJA-COSTOS-1 — CASO 6: un costo variable desde Caja no infla el costo fijo diario', () => {
+  beforeEach(() => vi.setSystemTime(new Date('2026-09-15T12:00:00Z')));
+  afterEach(() => vi.useRealTimers());
+
   it('con fijos $900.000 (sueldo + arriendo) + 1 variable cash_outflow $40.000, el costo fijo diario se calcula sobre $900.000, no $940.000', async () => {
     getCostItemsMock.mockResolvedValue([
       { id: 'sueldo',   category: 'salaries', name: 'Sueldo Juan', amount: 600000, type: 'fixed' },
