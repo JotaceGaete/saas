@@ -52,7 +52,6 @@ function Toast({ message, type, onClose }) {
 
 export default function DesignPage() {
   const navigate = useNavigate();
-  const previewAnchorRef = useRef(null);   // desktop (sticky)
   const previewMobileRef = useRef(null);   // móvil/tablet (al final)
   const { user, business: ctxBusiness, businessLoading, refreshBusiness, patchBusiness } = useAuth();
   const [business, setBusiness] = useState(null);
@@ -224,46 +223,41 @@ export default function DesignPage() {
               />
             </div>
 
-            {/* Columna derecha — preview sticky */}
+            {/* Columna derecha — el elemento sticky debe ser hijo directo del grid. */}
             <div
-              ref={previewAnchorRef}
               id="design-preview"
-              className="hidden xl:block xl:self-start xl:overflow-visible"
+              className="hidden xl:sticky xl:top-24 xl:block xl:self-start xl:max-h-[calc(100dvh-7.5rem)] xl:overflow-y-auto"
             >
               <div
-                className="xl:sticky xl:top-24 xl:max-h-[calc(100vh-120px)] xl:overflow-visible"
+                className="mx-auto w-full max-w-[340px] rounded-[24px] border p-3.5 shadow-[0_18px_42px_rgba(17,24,39,0.08)] 2xl:max-w-[360px] 2xl:p-4"
+                style={{ backgroundColor: 'rgba(255,255,255,0.72)', borderColor: 'rgba(17,24,39,0.08)' }}
               >
-                <div
-                  className="mx-auto w-full max-w-[340px] rounded-[24px] border p-3.5 shadow-[0_18px_42px_rgba(17,24,39,0.08)] 2xl:max-w-[360px] 2xl:p-4"
-                  style={{ backgroundColor: 'rgba(255,255,255,0.72)', borderColor: 'rgba(17,24,39,0.08)' }}
-                >
-                  <div className="mb-4 flex items-center justify-between gap-3">
-                    <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: 'var(--color-muted-foreground)', fontFamily: 'var(--font-caption)' }}>
-                        En vivo
-                      </p>
-                      <p className="mt-1 text-sm font-semibold" style={{ color: 'var(--color-foreground)', fontFamily: 'var(--font-heading)' }}>
-                        {previewTitle}
-                      </p>
-                    </div>
-                    <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ backgroundColor: 'rgba(17,24,39,0.06)', color: 'var(--color-muted-foreground)', fontFamily: 'var(--font-caption)' }}>
-                      Mobile
-                    </span>
+                <div className="mb-4 flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: 'var(--color-muted-foreground)', fontFamily: 'var(--font-caption)' }}>
+                      En vivo
+                    </p>
+                    <p className="mt-1 text-sm font-semibold" style={{ color: 'var(--color-foreground)', fontFamily: 'var(--font-heading)' }}>
+                      {previewTitle}
+                    </p>
                   </div>
-                  <MobilePreviewPanel
-                    storeName={business?.name || (isRestaurant ? 'Mi restaurante' : 'Mi tienda')}
-                    storeSlug={business?.slug || ''}
-                    logoUrl={draftDesign?.logoUrl || business?.logoUrl}
-                    coverImageUrl={draftDesign?.headerImageUrl || business?.coverImageUrl}
-                    products={products}
-                    currency={business?.currency || locale.currencyCode}
-                    locale={locale.locale}
-                    countryCode={locale.countryCode}
-                    design={draftDesign}
-                    hideCurrencySymbol={draftDesign?.showCatalogCurrencySymbol === false}
-                    previewSize="desktop-sticky"
-                  />
+                  <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ backgroundColor: 'rgba(17,24,39,0.06)', color: 'var(--color-muted-foreground)', fontFamily: 'var(--font-caption)' }}>
+                    Mobile
+                  </span>
                 </div>
+                <MobilePreviewPanel
+                  storeName={business?.name || (isRestaurant ? 'Mi restaurante' : 'Mi tienda')}
+                  storeSlug={business?.slug || ''}
+                  logoUrl={draftDesign?.logoUrl || business?.logoUrl}
+                  coverImageUrl={draftDesign?.headerImageUrl || business?.coverImageUrl}
+                  products={products}
+                  currency={business?.currency || locale.currencyCode}
+                  locale={locale.locale}
+                  countryCode={locale.countryCode}
+                  design={draftDesign}
+                  hideCurrencySymbol={draftDesign?.showCatalogCurrencySymbol === false}
+                  previewSize="desktop-sticky"
+                />
               </div>
             </div>
           </div>
